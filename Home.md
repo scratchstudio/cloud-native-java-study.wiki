@@ -1,6 +1,6 @@
 # Cloud Native Java Workshop - 1 Day
 
-팀내 스터디 / 각 과정들을 브랜치 단위로 작업
+팀내 스터디
 
 - https://pivotal.io/cloud-native-workshop 과정.
 - Forked From https://github.com/joshlong/cloud-native-workshop
