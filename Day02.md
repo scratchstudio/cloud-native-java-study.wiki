@@ -120,7 +120,7 @@ $ cf login -a https://api.run.pivotal.io
 $ mvn -DskipTests=true clean install
 $ cd target
 $ du -hs res*jar
-$ java -jar reservation-service.jar 
+# $ java -jar reservation-service.jar 
 $ cf push -p reservation-service.jar my-app
 ```
 
