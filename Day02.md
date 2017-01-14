@@ -124,8 +124,6 @@ $ java -jar reservation-service.jar
 $ cf push -p reservation-service.jar my-app
 ```
 
-
-
 ## Graphite ( [Site](https://graphiteapp.org) )
 
 ```shell
@@ -133,8 +131,14 @@ $ eval $(docker-machine default)
 $ ./bin/graphite.sh
 ```
 
-
-
-
-
-## git-commit-id-plugin
+## git-commit-id-plugin ( [Github Repository](https://github.com/ktoso/maven-git-commit-id-plugin) )
+```xml
+<build>
+	<plugins>
+		<plugin>
+			<groupId>pl.project13.maven</groupId>
+			<artifactId>git-commit-id-plugin</artifactId>
+		</plugin>
+	</plugins>
+</build>
+```
