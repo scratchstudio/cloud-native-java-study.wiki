@@ -141,7 +141,7 @@
 
 - configure Maven resource filtering and the Git commit ID plugin in the `pom.xml` in all existing and subsequent `pom.xml`s, or extract out a common parent `pom.xml` that all modules may extend. Make sure to `git init`, `git add . `, and `git commit -a -m yolo` the directory in which the module lives
 
-  > ?
+  > `pom.xml`에 Git commit ID 플러그인을 추가
 
 - add `info.build.artifact=${project.artifactId}` and `info.build.version=${project.version}`  to `application.properties`.
 
