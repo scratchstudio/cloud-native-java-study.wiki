@@ -14,6 +14,8 @@ HTTP 엔드 포인트, JMX 또는 원격 쉘(SSH 또는 텔넷)을 통해 애플
 
 
 ## Endpoints ( [docs](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints) )
+액추에이터 의존성 추가시 기본적으로 제공되는 엔드포인트
+
 
 | 경로              | 설명                                       |
 | --------------- | ---------------------------------------- |
