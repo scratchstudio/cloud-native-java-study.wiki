@@ -87,11 +87,11 @@
   > 단위테스트를 작성합니다.
 
 
-## 2. Making a Spring Boot application Production Ready / 스프링부트 애플리케이션 제작 준비
+## 2. Making a Spring Boot application Production Ready / 스프링부트 애플리케이션 출시 준비
 
 > Code complete != production ready! If you've ever read Michael Nygard's amazing tome, _Release It!_, then you know that the last mile between being code complete and being to production is _much_ longer than anyone ever anticipates. In this lab, we'll look at how Spring Boot is optimized for the continuous delivery of applications into production.
 >
-> 코드가 모두 작성 된 것이 제품의 완성은 아닙니다. Michael Nygard's 의 Release It 이라는 책을 읽은 적이 있다면, 코드가 완성 된 후 제품이 되기까지 예상 보다 훨씬 더 오래 걸린다는 것을 알고 있을 것입니다. 이 과정에서는 스프링부트가 프로덕션 환경으로 애플리케이션을 지속적 인도(continuous delivery)하는데 얼마나 최적화 되어 있는지 살펴 볼 것입니다.
+> 코드가 모두 작성 된 것이 출시가 준비 된 것은 아닙니다. Michael Nygard's 의 Release It 이라는 책을 읽은 적이 있다면, 코드가 완성 된 후 배포 되기 까지 예상 보다 훨씬 더 오래 걸린다는 것을 알고 있을 것입니다. 이 과정에서는 스프링부트가 프로덕션 환경으로 애플리케이션을 지속적 인도(continuous delivery)하는데 얼마나 최적화 되어 있는지 살펴 볼 것입니다.
 
 - add `org.springframework.boot`:`spring-boot-starter-actuator`
 
