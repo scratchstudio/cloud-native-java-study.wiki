@@ -143,7 +143,7 @@ $ ./bin/graphite.sh
 			<groupId>pl.project13.maven</groupId>
 			<artifactId>git-commit-id-plugin</artifactId>
 		</plugin>
-                <!-- .git 디렉토리가 다른 경로에 있을 경우 아래와 같은 설정을 추가한ㄷ. -->
+                <!-- .git 디렉토리가 다른 경로에 있을 경우 아래와 같은 설정을 추가한다. -->
                 <configuration>
 			<dotGitDirectory>../.git</dotGitDirectory>
 	        </configuration>
