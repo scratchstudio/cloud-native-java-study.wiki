@@ -99,15 +99,29 @@
 
 - customize the `HealthEndpoint` by contributing a custom `HealthIndicator`
 
-  > ``HealthIndicator` 를 구현함으로써 `HealthEndPoint`를 제공할 수 있습니다.
+  > `HealthIndicator` 인터페이스를 구현함으로써 사용자 지정(Custom) `HealthEndPoint`를 제공할 수 있습니다.
 
 - start `./bin/graphite.sh`  
 
-  > ./bin/graphite.sh 스크립트를 실행합니다
+  > ./bin/graphite.sh 스크립트를 실행합니다 (Graphite를 위한 Docker 컨테이너 생성 스크립트).
 
 - configure two environment variables `GRAPHITE_HOST` (`export GRAPHITE_HOST="$DOCKER_IP"`) and `GRAPHITE_PORT` (`2003`) (you may need to restart your IDE to _see_ these new environment variables)
 
   > `GRAPHITE_HOST` (`export GRAPHITE_HOST="$DOCKER_IP"`) 와 `GRAPHITE_PORT` (`2003`)  환경변수를 설정 합니다. IDE를 재실행 합니다.
+
+```java
+// 환경변수를 추가 하기 싫어 아래와 같이 처리
+@Bean
+GraphiteReporter graphiteReporter(MetricRegistry registry,
+                                   @Value("${graphite.host:192.0.0.0}") String host,
+                                   @Value("${graphite.port:2003}") int port) {
+     GraphiteReporter reporter = GraphiteReporter.forRegistry(registry)
+             .prefixedWith("reservations")
+             .build(new Graphite(host, port));
+     reporter.start(2, TimeUnit.SECONDS);
+     return reporter;
+}
+```
 
 - add a `GraphiteReporter` bean
 
