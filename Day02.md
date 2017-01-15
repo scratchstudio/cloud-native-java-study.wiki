@@ -1,6 +1,8 @@
 # Cloud Native Java Workshop - 2.Making a Spring Boot application Production Ready
 
-# Spring Boot Actuator
+# Spring Boot Actuator [[doc](https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready)]
+
+> 제조업 용어. 액츄에이터(actuator. 작동기, 작동장치, 흔히 액추에이터로 오기)는 시스템을 움직이거나 제어하는 데 쓰이는 기계 장치이다. 다시 말해 전기나 유압, 압축 공기 등을 이용하는 원동 구동장치를 두루 일컫는 용어이다. 일반적으로 전류, 작동유압, 기력압 형태로 된 에너지원으로 작동하며 이 에너지를 어떠한 종류의 움직임으로 변환한다. - [위키백과](https://www.wikiwand.com/ko/%EC%95%A1%EC%B6%94%EC%97%90%EC%9D%B4%ED%84%B0)
 
 HTTP 엔드 포인트, JMX 또는 원격 쉘(SSH 또는 텔넷)을 통해 애플리케이션을 관리하고 관찰.
 
@@ -13,7 +15,7 @@ HTTP 엔드 포인트, JMX 또는 원격 쉘(SSH 또는 텔넷)을 통해 애플
 
 
 
-## Endpoints ( [docs](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints) )
+## Endpoints [[doc](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints)]
 액추에이터 의존성 추가시 기본적으로 제공되는 엔드포인트
 
 
@@ -99,7 +101,7 @@ HealthIndicator healthIndicator() {
 
 
 
-## Metrics ( [docs](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints) )
+## Metrics [[doc](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints)]
 
 Actuator 안에 포함 된 서비스. 애플리케이션의 메모리 상태의 다양한 게이지(단일 값), 카운터(증감) 을 제공.
 
@@ -107,7 +109,7 @@ Actuator 안에 포함 된 서비스. 애플리케이션의 메모리 상태의 
 
 
 
-## Cloud Foundry ( Pivotal Web Service [Site](http://run.pivotal.io/) )
+## Cloud Foundry [Pivotal Web Service [Site](http://run.pivotal.io/)]
 
 - PaaS (Platform as a Service).
 - Cloud Foundry 를 사용하기 위해 Pivotal Web Service에 가입.
@@ -124,14 +126,16 @@ $ du -hs res*jar
 $ cf push -p reservation-service.jar my-app
 ```
 
-## Graphite ( [Site](https://graphiteapp.org) )
+## Graphite [[site](https://graphiteapp.org)]
 
 ```shell
 $ eval $(docker-machine default)
 $ ./bin/graphite.sh
 ```
 
-## git-commit-id-plugin ( [Github Repository](https://github.com/ktoso/maven-git-commit-id-plugin) )
+## git-commit-id-plugin [[Github Repository](https://github.com/ktoso/maven-git-commit-id-plugin)]
+해당 플러그인을 pom.xml 에 추가하면 `actuator`의 info에서 Git 커밋 정보를 확인할 수 있다.
+
 ```xml
 <build>
 	<plugins>
@@ -139,6 +143,10 @@ $ ./bin/graphite.sh
 			<groupId>pl.project13.maven</groupId>
 			<artifactId>git-commit-id-plugin</artifactId>
 		</plugin>
+                <!-- .git 디렉토리가 다른 경로에 있을 경우 아래와 같은 설정을 추가한ㄷ. -->
+                <configuration>
+			<dotGitDirectory>../.git</dotGitDirectory>
+	        </configuration>
 	</plugins>
 </build>
 ```
