@@ -86,20 +86,6 @@
 
   > 단위테스트를 작성합니다.
 
-### Questions / 질의응답들 :
-- what is Spring? Spring, fundamentally, is a dependency injection container. This detail is unimportant. What is important is that once Spring is aware of all the objects - _beans_ - in an application, it can provide services to them to support different use cases like persistence, web services, web applications, messaging and integration, etc.
-
-  > 스프링프레임워크는 무엇입니까? 스프링은 근본적으로 의존관계 주입 컨테이너 입니다. 스프링에 관한 더 자세한 내용은 지금 중요하지 않습니다. 한가지 기억할 것은 애플리케이션 안에서 스프링이 인식한 모든 객체들(beans)을 영속성, 웹서비스, 웹애플리케이션, 메세징, 통합 등 다양한 서비스들에 제공할 수 있다는 것 입니다.
-
-
-- why `.jar`s and not `.war`s? We've found that many organizations deploy only one, not many, application to one Tomcat/Jetty/whatever. They need to configure things like SSL, or GZIP compression, so they end up doing that in the container itself and - because they don't want the versioned configuration for the server to drift out of sync with the code, they end up version controlling the application server artifacts as well as the application itself! This implies a needless barrier between dev and ops which we struggle in every other place to remove.   
-
-  > 왜 `.war` 가 아닌 `.jar` 로 팩키징 합니까? 우리는 많은 조직들이 톰켓/제티/그 외 중 단 한 종류의 WAS 에만 배포한다는 사실을 알았습니다. WAS는 SSL이나 GZIP압축과 같은 많은 설정을 필요 합니다. 그래서 최초 설정 후, 더 이상 설정을 변경하거나 버전을 올리지 않습니다. 그로 인해 코드가 제대로 동작하지 않을 수도 있기 때문입니다. ??????
-
-- how do I access the `by-name` search endpoint? Follow the links! visit `http://localhost:8080/reservations` and scroll down and you'll see _link_s that connect you to related resources. You'll see one for `search`. Follow it, find the relevant finder method, and then follow its link.
-
-  > 어떻게 `by-name` 으로 검색하는 엔드포인트에 접근할 수 있습니까?  `http://localhost:8080/reservations` 로 접근하면 관련 리소스가 _links 로 표시 됩니다. 검색을 위해 하나를 볼 수 있습니다(?). 관련 된 검색(finder) 메소드를 찾고 그 링크를 따라 가세요.
-  
 
 ## 2. Making a Spring Boot application Production Ready / 스프링부트 애플리케이션 제작 준비
 
@@ -111,9 +97,9 @@
 
   >  `org.springframework.boot`:`spring-boot-starter-actuator` 의존성을 추가 합니다.
 
-- customize the `HealthEndpoint` by contributing a custom `HealthIndicator``
+- customize the `HealthEndpoint` by contributing a custom `HealthIndicator`
 
-  > ``HealthIndicator` 를 구현함으로써 `HealthEndPoint`를 제공할 수 있습니다.  
+  > ``HealthIndicator` 를 구현함으로써 `HealthEndPoint`를 제공할 수 있습니다.
 
 - start `./bin/graphite.sh`  
 
