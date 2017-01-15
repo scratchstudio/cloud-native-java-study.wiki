@@ -35,9 +35,22 @@ HTTP 엔드 포인트, JMX 또는 원격 쉘(SSH 또는 텔넷)을 통해 애플
 | +               | 등등                                       |
 
 
+## Custom HealthIndicators
+임의로 추가한 헬스인디케이터는 `/health` 에서 확인할 수 있다.
 
-### Remote Shell
+```java
+@Bean
+HealthIndicator healthIndicator() {
+  int errorCode = check();
+  if (errorCode != 0) {
+    return () -> Health.down().withDetail("Error Code", ERROR_CODE).build();
+  }
 
+  return () -> Health.up().build();
+}
+```
+
+## Remote Shell
 원격 쉘로도 모니터링 가능.
 
 ```xml
@@ -53,8 +66,7 @@ $ ssh user@localhost -p 2000
 ```
 
 
-
-### HAL Browser
+## HAL Browser
 
 ```xml
 <dependency>
@@ -81,23 +93,6 @@ endpoints.jmx.unique-names=true
 -Dcom.sun.management.jmxremote.authenticate=false
 ```
 
-
-
-### Custom HealthIndicators
-
-임의로 추가한 헬스인디케이터는 `/health` 에서 확인할 수 있다.
-
-```java
-@Bean
-HealthIndicator healthIndicator() {
-  int errorCode = check();
-  if (errorCode != 0) {
-    return () -> Health.down().withDetail("Error Code", ERROR_CODE).build();
-  }
-
-  return () -> Health.up().build();
-}
-```
 
 
 
