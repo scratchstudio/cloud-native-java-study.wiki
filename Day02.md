@@ -123,7 +123,7 @@ Actuator 안에 포함 된 서비스. 애플리케이션의 메모리 상태의 
 ## Cloud Foundry [Pivotal Web Service [Site](http://run.pivotal.io/)]
 
 - PaaS (Platform as a Service). 
-  - 서비스를 개발 할 수 있는 안정적인 환경(Platform)과 그 환경을 이용하는 응용 프로그램을 개발 할 수 있는 API까지 제공하는 형태를
+  - 서비스를 개발 할 수 있는 안정적인 환경(Platform)과 그 환경을 이용하는 응용 프로그램을 개발 할 수 있는 API까지 제공하는 형태.
 - Cloud Foundry 를 사용하기 위해 Pivotal Web Service에 가입.
 
 ```shell
