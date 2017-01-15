@@ -13,11 +13,9 @@ HTTP 엔드 포인트, JMX 또는 원격 쉘(SSH 또는 텔넷)을 통해 애플
 </dependency>
 ```
 
-
-
 ## Endpoints [[doc](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints)]
-액추에이터 의존성 추가시 기본적으로 제공되는 엔드포인트
 
+액추에이터 의존성 추가시 기본적으로 제공되는 엔드포인트
 
 | 경로              | 설명                                       |
 | --------------- | ---------------------------------------- |
@@ -34,8 +32,8 @@ HTTP 엔드 포인트, JMX 또는 원격 쉘(SSH 또는 텔넷)을 통해 애플
 | shutdown (POST) | 애플리케이션을 종료 (not default)                 |
 | +               | 등등                                       |
 
-
 ## Custom HealthIndicators
+
 임의로 추가한 헬스인디케이터는 `/health` 에서 확인할 수 있다.
 
 ```java
@@ -50,7 +48,29 @@ HealthIndicator healthIndicator() {
 }
 ```
 
+
+
+### git-commit-id-plugin [[Github Repository](https://github.com/ktoso/maven-git-commit-id-plugin)]
+
+해당 플러그인을 pom.xml 에 추가하면 `actuator`의 info 엔드포인트에서 Git 커밋 정보를 확인할 수 있다.
+
+```xml
+<build>
+	<plugins>
+		<plugin>
+			<groupId>pl.project13.maven</groupId>
+			<artifactId>git-commit-id-plugin</artifactId>
+		</plugin>
+            <!-- .git 디렉토리가 다른 경로에 있을 경우 아래와 같은 설정을 추가한다. -->
+            <configuration>
+			<dotGitDirectory>../.git</dotGitDirectory>
+	        </configuration>
+	</plugins>
+</build>
+```
+
 ## Remote Shell
+
 원격 쉘로도 모니터링 가능.
 
 ```xml
@@ -64,7 +84,6 @@ HealthIndicator healthIndicator() {
 $ ssh user@localhost -p 2000
 # autoconfig / beans / metrics
 ```
-
 
 ## HAL Browser
 
@@ -81,26 +100,23 @@ hal+json 미디어 타입 응답을 조회할 수 있는 API 브라우저.
 
 
 
-### JMX
-
-```xml
-# applicaton.properties
-endpoints.jmx.domain=myapp
-endpoints.jmx.unique-names=true
-
-# VM Option
--Dcom.sun.management.jmxremote.ssl=false
--Dcom.sun.management.jmxremote.authenticate=false
-```
-
-
-
-
 ## Metrics [[doc](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-metrics)]
 
 Actuator 안에 포함 된 서비스. 애플리케이션의 메모리 상태의 다양한 게이지(단일 값), 카운터(증감) 을 제공.
 
 이런 정보들을 [Redis](https://redis.io/), [OpenTSDB](http://opentsdb.net/),  [Statsd](https://github.com/etsy/statsd), [JMX](http://www.oracle.com/technetwork/articles/java/javamanagement-140525.html) 등으로 내보낼 수도 있음.
+
+| 카테고리   | 접두어                                      |
+| ------ | ---------------------------------------- |
+| 가비지컬렉터 | gc.*                                     |
+| 메모리    | mem.*                                    |
+| 힙      | heap.*                                   |
+| 클래스로더  | classes.*                                |
+| 시스템    | processors / uptime / instance / systemload |
+| 스레드풀   | threads.*                                |
+| 데이터소스  | datasource.*                             |
+| 톰캣세션   | httpsessions.*                           |
+| HTTP   | gauge.response.* / counter.status.*      |
 
 
 
@@ -121,27 +137,53 @@ $ du -hs res*jar
 $ cf push -p reservation-service.jar my-app
 ```
 
+
+
 ## Graphite [[site](https://graphiteapp.org)]
+
+Graphite는 기본적으로 **특정한 네임스페이스에 시간과 데이터를 계속해서 쌓아가는 특수한 데이터 저장소**입니다. 이것만으로는 그래프까지 그려주는 rrdtool에 비해서 그다지 메리트가 없어보입니다만, Graphite는 프로젝트 중에는 **Graphite-Web이라는 모듈이 있어 API 형태로 그래프 파일을 제공하거나, 수치 데이터를 제공**해줍니다. 기본적인 그래프 생성기가 그렇게 훌륭하진 않습니다만, **수치 데이터를 받을 수 잇는 API를 기반으로 다양한 대시보드 어플리케이션**들이 만들어져 있습니다. 물론 오픈소스로. 사용자는 먼저 Graphite에 데이터를 쌓아놓기만 하면, 자신의 취향에 맞는 대시보드를 골라서 자신만의 대시보드를 만들어나가면 됩니다. - [nacyot의 프로그래밍 이야기](http://blog.nacyot.com/articles/2014-07-17-graphite-with-dokcer/)
 
 ```shell
 $ eval $(docker-machine default)
 $ ./bin/graphite.sh
 ```
 
-## git-commit-id-plugin [[Github Repository](https://github.com/ktoso/maven-git-commit-id-plugin)]
-해당 플러그인을 pom.xml 에 추가하면 `actuator`의 info에서 Git 커밋 정보를 확인할 수 있다.
+- Josh Long의 [cloud-native-workshop](https://github.com/joshlong/cloud-native-workshop) 저장소의  `/bin/graphite.sh` 스크립트를 실행하면 Graphite 도커 컨테이너 생성.
 
-```xml
-<build>
-	<plugins>
-		<plugin>
-			<groupId>pl.project13.maven</groupId>
-			<artifactId>git-commit-id-plugin</artifactId>
-		</plugin>
-                <!-- .git 디렉토리가 다른 경로에 있을 경우 아래와 같은 설정을 추가한다. -->
-                <configuration>
-			<dotGitDirectory>../.git</dotGitDirectory>
-	        </configuration>
-	</plugins>
-</build>
+
+
+### RepositoryEventHandler
+
+```java
+@Component
+@RepositoryEventHandler
+public class ReservationEventHandler {
+
+    @Autowired
+    CounterService service;
+
+    @HandleAfterCreate
+    public void create(Reservation reservation) {
+        count("reservations.create", reservation);
+    }
+
+    @HandleAfterSave
+    public void save(Reservation reservation) {
+        count("reservations.save", reservation);
+        count("reservations." + reservation.getId() + ".save", reservation);
+    }
+
+    @HandleAfterDelete
+    public void delete(Reservation reservation) {
+        count("reservations.delete", reservation);
+    }
+
+    protected void count(String event, Reservation reservation) {
+        this.service.increment(event);
+        this.service.increment("meter." + event);
+    }
+}
 ```
+
+- `RepositoryEventHandler` spring-data
+- `CounterService`  auctuator.metrics
