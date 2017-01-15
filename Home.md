@@ -56,7 +56,7 @@
 
   > 중요 - Pivotal 웹 서비스 사이트에서 무료 회원 가입을 하세요. 이 실습 과정에서 Pivotal 웹 서비스 계정이 필요할 것 입니다.
 
-## 1. "Bootcamp" / 시작하기 / [branch](https://github.com/iamkyu/cloud-native-java-study/tree/1/bootcamp)
+## 1. "Bootcamp" / 시작하기
 
 > in this lab we'll take a look at building a basic Spring Boot application that uses JPA and Spring Data REST. We'll look at how to start a new project, how Spring Boot exposes functionality, and how testing works.
 >
@@ -101,7 +101,7 @@
   > 어떻게 `by-name` 으로 검색하는 엔드포인트에 접근할 수 있습니까?  `http://localhost:8080/reservations` 로 접근하면 관련 리소스가 _links 로 표시 됩니다. 검색을 위해 하나를 볼 수 있습니다(?). 관련 된 검색(finder) 메소드를 찾고 그 링크를 따라 가세요.
   
 
-## 2. Making a Spring Boot application Production Ready / 스프링부트 애플리케이션 제작 준비 / [branch](https://github.com/iamkyu/cloud-native-java-study/tree/2/production)
+## 2. Making a Spring Boot application Production Ready / 스프링부트 애플리케이션 제작 준비(https://github.com/iamkyu/cloud-native-java-study/tree/2/production)
 
 > Code complete != production ready! If you've ever read Michael Nygard's amazing tome, _Release It!_, then you know that the last mile between being code complete and being to production is _much_ longer than anyone ever anticipates. In this lab, we'll look at how Spring Boot is optimized for the continuous delivery of applications into production.
 >
