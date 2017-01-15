@@ -96,7 +96,7 @@ endpoints.jmx.unique-names=true
 
 
 
-## Metrics [[doc](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints)]
+## Metrics [[doc](http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-metrics)]
 
 Actuator 안에 포함 된 서비스. 애플리케이션의 메모리 상태의 다양한 게이지(단일 값), 카운터(증감) 을 제공.
 
