@@ -153,7 +153,7 @@ $ ./bin/graphite.sh
 
 
 
-### RepositoryEventHandler
+### RepositoryEventHandler [[doc](http://docs.spring.io/spring-data/rest/docs/2.0.x/reference/html/events-chapter.html)]
 
 ```java
 @Component
