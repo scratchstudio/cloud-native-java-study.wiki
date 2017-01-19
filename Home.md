@@ -6,9 +6,7 @@
 - Forked From https://github.com/joshlong/cloud-native-workshop
 - 영알못이라 편히 보기 위해 간단히 의역. 원문은 `1day` 브랜치 내용을 기반으로 하되 `master` 브랜치도 적절히 참고.
 
-
-
-## Setup / 실습환경구성  
+## Setup / 실습환경구성
 
 > microservices, for better or for worse, involve a lot of moving parts. Let's make sure we can run all those things in this lab.
 >
@@ -19,9 +17,11 @@
   > 실습을 위해 JDK8, 깃, 메이븐, 통합개발도구(IDE), 도커툴박스가 필요 합니다.
 
 - Specify important environment variables before opening any IDEs. Set `JAVA_HOME` to where the JDK is. If you're on OSX you can have it set with:
+
   ```
   export JAVA_HOME=`/usr/libexec/java_home`
   ```
+
   > 통합개발도구를 실행하기 전에 `JAVA_HOME` 환경 변수를 설정하세요. OSX를 사용하고 있다면 위와 같이 설정할 수 있습니다.
 
 - create an environment variable called `DOCKER_HOST` that points to your Docker Toolbox machine. On OSX and Windows this will resolve to a virtual machine running in VirtualBox. If you're on OSX you can have it set with:
@@ -29,6 +29,7 @@
   ```
   export DOCKER_HOST=`docker-machine ip default`
   ```
+
   > 도커 툴박스 머신을 가르키는 `DOCKER_HOST` 환경변수를 설정합니다. OSX와 Windows 에서 VirtualBox에서 실행되는 가상환경으로 연결됩니다. OSX를 사용하고 있다면 위와 같이 설정할 수 있습니다.
 
 - [Install the Cloud Foundry CLI](https://docs.cloudfoundry.org/devguide/installcf/install-go-cli.html)
@@ -86,7 +87,6 @@
 
   > 단위테스트를 작성합니다.
 
-
 ## 2. Making a Spring Boot application Production Ready / 스프링부트 애플리케이션 출시 준비
 
 > Code complete != production ready! If you've ever read Michael Nygard's amazing tome, _Release It!_, then you know that the last mile between being code complete and being to production is _much_ longer than anyone ever anticipates. In this lab, we'll look at how Spring Boot is optimized for the continuous delivery of applications into production.
@@ -95,7 +95,7 @@
 
 - add `org.springframework.boot`:`spring-boot-starter-actuator`
 
-  >  `org.springframework.boot`:`spring-boot-starter-actuator` 의존성을 추가 합니다.
+  > `org.springframework.boot`:`spring-boot-starter-actuator` 의존성을 추가 합니다.
 
 - customize the `HealthEndpoint` by contributing a custom `HealthIndicator`
 
@@ -137,7 +137,7 @@ GraphiteReporter graphiteReporter(MetricRegistry registry,
 
 - add the HAL browser - `org.springframework.data`:`spring-data-rest-hal-browser` and view the Actuator endpoints using that
 
-  >  `org.springframework.data`:`spring-data-rest-hal-browser`  의존성을 추가합니다. 그리고 hal-browser를 통해 Actuator(HealthIndicator를 뜻하는 듯) 엔드포인트를 확인합니다.
+  > `org.springframework.data`:`spring-data-rest-hal-browser`  의존성을 추가합니다. 그리고 hal-browser를 통해 Actuator(HealthIndicator를 뜻하는 듯) 엔드포인트를 확인합니다.
 
 - configure Maven resource filtering and the Git commit ID plugin in the `pom.xml` in all existing and subsequent `pom.xml`s, or extract out a common parent `pom.xml` that all modules may extend. Make sure to `git init`, `git add . `, and `git commit -a -m yolo` the directory in which the module lives
 
@@ -145,7 +145,7 @@ GraphiteReporter graphiteReporter(MetricRegistry registry,
 
 - add `info.build.artifact=${project.artifactId}` and `info.build.version=${project.version}`  to `application.properties`.
 
-  >  `application.properties` 파일에  `info.build.artifact=${project.artifactId}` 와 `info.build.version=${project.version}`  를 추가합니다.
+  > `application.properties` 파일에  `info.build.artifact=${project.artifactId}` 와 `info.build.version=${project.version}`  를 추가합니다.
 
 - introduce a new `@RepositoryEventHandler` and `@Component`. Provide handlers for `@HandleAfterCreate`, `@HandleAfterSave`, and `@HandleAfterDelete`. Extract common counters to a shared method
 
@@ -153,36 +153,60 @@ GraphiteReporter graphiteReporter(MetricRegistry registry,
 
 - add a semantic metric using `CounterService` and observe the histogram in Graphite
 
-  >  `CounterService` 를 시멘틱 메트릭을 추가하고 그레피티의 히스토그램을 관찰합니다.
-  
+  > `CounterService` 를 시멘틱 메트릭을 추가하고 그레피티의 히스토그램을 관찰합니다.
 
-##  3. the Config Server
+## 3. the Config Server
 
 > the [12 Factor](http://12factor.net/config) manifesto speaks about externalizing that which changes from one environment to another - hosts,  locators, passwords, etc. - from the application itself. Spring Boot readily supports this pattern, but it's not enough. In this lab, we'll loko at how to centralize, externalize, and dynamically update application configuration with the Spring Cloud Config Server.
+>
+> 12 Factor 선언문은 하나의 환경에서 또 다른 환경으로 애플리케이션 스스로 내보내는 것에 대해 이야기 합니다. 스프링 부트는 이 선언문의 내용들을 지원하지만  충분하지는 않습니다. 이 과정에서 우리는 Spring Cloud Config Server 를 사용하여 애플리케이션 구성을 중앙에서 관리하며 설정 정보를 내보내기도 하고, 동적으로 설정을 변경하는 방법에 대해서 살펴봅니다.
 
 - go to the Spring Initializr, choose the latest milestone of Spring Boot 1.3, specify an `artifactId` of `config-service` and add `Config Server` from the list of dependencies.
+
+  > Spring Initializr 사이트로 가서 Spring Boot 1.3의 가장 최신 마일스톤 버전을 선택합니다. `artifactId`는 `config-service`로 하고 의존성 목록에서 `Config Server`를 추가합니다.
+
 - you should `git clone` the [Git repository for this workshop - https://github.com/joshlong/bootiful-microservices-config](`https://github.com/joshlong/bootiful-microservices-config.git`)
+
+  >  [Git repository for this workshop - https://github.com/joshlong/bootiful-microservices-config](`https://github.com/joshlong/bootiful-microservices-config.git`) 코드를 내려 받습니다.
+
 - In the Config Server's `application.properties`, specify that it should run on port 8888 (`server.port=8888`) and that it should manage the Git repository of configuration that lives in the root directory of the `git clone`'d  configuration. (`spring.cloud.config.server.git.uri=...`).
+
+  > Config Server 애플리케이션의 `application.properties` 파일에 `server.port=8888`을 추가합니다.
+
 - add `@EnableConfigServer` to the `config-service` `DemoApplication`
+
+  > `DemoApplication` 클래스에 `@EnableConfigServer` 어노테이션을 추가합니다.
+
 - Add `server.port=8888` to the `application.properties` to ensure that the Config Server is running on the right port for service to find it.
+
+  > `application.properties`에 포트 설정을 추가한 덕분에 Config Server 가 동작하는 포트를 쉽게 찾을 수 있습니다.
+
 - add the Spring Cloud BOM (you can copy it from the Config Server) to the `reservation-service`.
+
+  > 1, 2 과정에서 만들었던 `reservation-service` 에 Spring Cloud BOM을 추가합니다.
 
 Add this to your `pom.xml` of the `reservation-service` from step #1.
 
-    <dependencyManagement>
-        <dependencies>
-          <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-parent</artifactId>
-            <version>Brixton.M3</version>
-            <type>pom</type>
-            <scope>import</scope>
-          </dependency>
-        </dependencies>
-    </dependencyManagement>
+```
+<dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-parent</artifactId>
+        <version>Brixton.M3</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+</dependencyManagement>
+```
 
 - add `org.springframework.cloud`:`spring-cloud-starter-config` to the `reservation-service`.
+
+  > `reservation-service`에 `spring-cloud-starter-config` 의존성을 추가합니다.
+
 - create a `bootstrap.properties` that lives in the same place as `application.properties` and discard the `application.properties` file. Instead, we now need only tell the Spring application where to find the Config Server, with `spring.cloud.config.uri=${config.server:http://localhost:8888}`, and how to identify itself to the Config Server and other services, later, with `spring.application.name`.
+
 - Run the Config Server
 
 > We'll copy and paste  `bootstrap.properties` for each subsequent module, changing only the `spring.application.name` as appropriate.
@@ -205,6 +229,7 @@ Add this to your `pom.xml` of the `reservation-service` from step #1.
 - create a `CommandLineRunner` that uses the `DiscoveryClient` to look up other services programatically
 
 ## 5. Edge Services: API gateways (circuit breakers, client-side load balancing)
+
 > Edge services sit as intermediaries between the clients (smart phones, HTML5 applications, etc) and the service. An edge service is a logical place to insert any client-specific requirements (security, API translation, protocol translation) and keep the mid-tier services free of this burdensome logic (as well as free from associated redeploys!)
 
 > Proxy requests from an edge-service to mid-tier services with a _microproxy_. For some classes of clients, a microproxy and security (HTTPS, authentication) might be enough.
@@ -230,8 +255,6 @@ Add this to your `pom.xml` of the `reservation-service` from step #1.
 - go to the [Spring Initializr](http://start.spring.io) and stand up a new service - with an `artifactId` of `hystrix-dashboard` - that uses Eureka Discovery, Config Client, and the Hystrix Dashboard.
 - identify it is as `hystrix-dashboard` in `bootstrap.properties` and point it to config server.
 - annotate it with `@EnableHystrixDashboard` and run it. You should be able to load it at `http://localhost:8010/hystrix.html`. It will expect a heartbeat stream from any of the services with a circuit breaker in them. Give it the address from the `reservation-client`: `http://localhost:9999/hystrix.stream`
-
-
 
 ## 6. to the Cloud!
 
