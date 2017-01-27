@@ -163,15 +163,15 @@ GraphiteReporter graphiteReporter(MetricRegistry registry,
 
 - go to the Spring Initializr, choose the latest milestone of Spring Boot 1.3, specify an `artifactId` of `config-service` and add `Config Server` from the list of dependencies.
 
-  > Spring Initializr 사이트로 가서 Spring Boot 1.3의 가장 최신 마일스톤 버전을 선택합니다. `artifactId`는 `config-service`로 하고 의존성 목록에서 `Config Server`를 추가합니다.
+  > Spring Initializr 사이트로 가서 Spring Boot 1.3 의 가장 최신 마일스톤 버전을 선택합니다. `artifactId`는 `config-service`로 하고 의존성 목록에서 `Config Server`를 추가합니다.
 
 - you should `git clone` the [Git repository for this workshop - https://github.com/joshlong/bootiful-microservices-config](`https://github.com/joshlong/bootiful-microservices-config.git`)
 
-  >  [Git repository for this workshop - https://github.com/joshlong/bootiful-microservices-config](`https://github.com/joshlong/bootiful-microservices-config.git`) 코드를 내려 받습니다.
+  > [Git repository for this workshop - https://github.com/joshlong/bootiful-microservices-config](`https://github.com/joshlong/bootiful-microservices-config.git`) 코드를 내려 받습니다.
 
 - In the Config Server's `application.properties`, specify that it should run on port 8888 (`server.port=8888`) and that it should manage the Git repository of configuration that lives in the root directory of the `git clone`'d  configuration. (`spring.cloud.config.server.git.uri=...`).
 
-  > Config Server 애플리케이션의 `application.properties` 파일에 `server.port=8888`을 추가합니다.
+  > Config Server 애플리케이션의 `application.properties` 파일에 `server.port=8888`을 추가합니다. 위에서 `git clone` 한 bootiful-microservices 의 디렉토리를 `spring.cloud.configserver.git.uri=` 에 명시합니다.
 
 - add `@EnableConfigServer` to the `config-service` `DemoApplication`
 
@@ -179,26 +179,26 @@ GraphiteReporter graphiteReporter(MetricRegistry registry,
 
 - Add `server.port=8888` to the `application.properties` to ensure that the Config Server is running on the right port for service to find it.
 
-  > `application.properties`에 포트 설정을 추가한 덕분에 Config Server 가 동작하는 포트를 쉽게 찾을 수 있습니다.
+  > `application.properties`에서 포트를 `8888` 으로 설정했기 때문에  Config Server 가 해당 포트에서 동작합니다.
 
 - add the Spring Cloud BOM (you can copy it from the Config Server) to the `reservation-service`.
 
   > 1, 2 과정에서 만들었던 `reservation-service` 에 Spring Cloud BOM을 추가합니다.
 
-Add this to your `pom.xml` of the `reservation-service` from step #1.
+- Add this to your `pom.xml` of the `reservation-service` from step #1.
 
-```
-<dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>org.springframework.cloud</groupId>
-        <artifactId>spring-cloud-starter-parent</artifactId>
-        <version>Brixton.M3</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-</dependencyManagement>
+  > 아래의 내용을 `reservation-service` 애플리케이션의 `pom.xml`에 포함합니다. artifactId 와 version은 최신 내용을 확인하세요.
+
+```xml
+<dependencies>
+	<dependency>
+		<groupId>org.springframework.cloud</groupId>
+		<artifactId>spring-cloud-dependencies</artifactId>
+		<version>Camden.SR4</version>
+		<type>pom</type>
+		<scope>import</scope>
+	</dependency>
+</dependencies>
 ```
 
 - add `org.springframework.cloud`:`spring-cloud-starter-config` to the `reservation-service`.
@@ -207,12 +207,21 @@ Add this to your `pom.xml` of the `reservation-service` from step #1.
 
 - create a `bootstrap.properties` that lives in the same place as `application.properties` and discard the `application.properties` file. Instead, we now need only tell the Spring application where to find the Config Server, with `spring.cloud.config.uri=${config.server:http://localhost:8888}`, and how to identify itself to the Config Server and other services, later, with `spring.application.name`.
 
+  > `rservation-service` 애플리케이션의 `application.properties`가 존재하는 디렉토리에 `bootstrap.properties`를 생성한 후, 기존 파일을 삭제합니다. 그리고  `spring.cloud.config.uri=${config.server:http://localhost:8888}`와 `spring.application.name`을 명시합니다. 이제 설정에 관련된 내용을 Config Server에서 찾을 것 입니다.
+
 - Run the Config Server
 
-> We'll copy and paste  `bootstrap.properties` for each subsequent module, changing only the `spring.application.name` as appropriate.
+  > Config Server 를 실행합니다.
+
 
 - In the `reservation-service`, create a `MessageRestController` and annotate it with `@RefreshScope`. Inject the `${message}` key and expose it as a REST endpoint, `/message`.
+
+  > `rservation-service` 애플리케이션에 `MessageRestController`를 만든 후 `@RefreshScope` 어노테이션을 명시하고,  `/message`로 엔드포인트를 노출시킵니다.
+
 - trigger a refresh of the message using the `/refresh` endpoint.
+
+  > `bootiful-microservices-config` 를 저장한 디렉토리의 `reservation-service.properties` 파일의 message를 변경하여 커밋하고, ConfigServer 의 `/refresh` 엔드포인트에 POST 요청을 보냅니다.
+
 - **EXTRA CREDIT**: start `./bin/rabbitmq.sh` and connect the microservice to the event bus using RabbitMQ and by adding the `org.springframework.cloud`:`spring-cloud-starter-bus-amqp` then triggering the refresh using the `/bus/refresh`.
 
 ## 4. Service Registration and Discovery
